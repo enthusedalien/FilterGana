@@ -1,6 +1,6 @@
 <?php
 $message = "";
-$messageType = "";
+$linkbool = false;
 $pepper = "mmmmmmm i love pepper so much";
 
 // Connect to database
@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Check that fields are not empty
     if (empty($username) || empty($password)) {
         $message = "Please enter both a username and password.";
-        $messageType = "error";
+
     } else {
         // Check if username already exists
         $stmt = $conn->prepare(
@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($result->num_rows > 0) {
 
             $message = "Username already exists. Please choose another.";
-            $messageType = "error";
+
 
         } else {
 
@@ -56,13 +56,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             if ($stmt->execute()) {
 
-                $message = "Registration successful! You can now log in.";
-                $messageType = "success";
+                $message = "Registration successful!";
+                $linkbool = true;
 
             } else {
 
                 $message = "Registration failed: " . $stmt->error;
-                $messageType = "error";
 
             }
         }
@@ -76,67 +75,41 @@ $conn->close();
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHP Registration Example</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-
-        form {
-            width: 300px;
-        }
-
-        input {
-            width: 100%;
-            padding: 8px;
-            margin: 5px 0 10px;
-            box-sizing: border-box;
-        }
-
-        button {
-            padding: 8px 15px;
-            cursor: pointer;
-        }
-
-        .message {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        .success {
-            color: green;
-        }
-
-        .error {
-            color: red;
-        }
-    </style>
-</head>
-
-<body>
-
-<h2>Register</h2>
-
-<form method="POST">
-    <label>Username:</label>
-    <input type="text" name="username" required>
-
-    <label>Password:</label>
-    <input type="password" name="password" required>
-
-    <button type="submit">Register</button>
-</form>
-
-<?php if ($message): ?>
-    <div class="message <?php echo $messageType; ?>">
-        <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
-    </div>
-<?php endif; ?>
-
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>FilterGana - Register</title>
+    </head>
+    <body>
+        <div class="flex-wrapper">
+            <div class="top-bar">
+                <header>
+                    <h1>FilterGana</h1>
+                </header>
+            </div>
+            <div class="form-wrapper">
+                <form id="reg-form" method="POST">
+                    <h2>Register</h2>
+                    <div class="form-content">
+                        <label class="form-input">Username: <input type="text" name="username" required></label>
+                        <label class="form-input">Password: <input type="password" name="password" required></label>
+                    </div>
+                    <input id="register" class="hidden" type="submit" form="reg-form">
+                </form>
+                <label class="form-button" for="register">Register</label>
+                <?php if ($message): ?>
+                    <div class="message">
+                        <?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?>
+                        <?php if ($linkbool): ?>
+                            <a href="hash.php">You can now log in.</a>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <footer>
+                <p>Team BWAA | Brandon Le, Waylon Fairbanks, Afnan Siddique, Adrian Siers | 2026</p>
+            </footer>
+        </div>
+    </body>
 </html>

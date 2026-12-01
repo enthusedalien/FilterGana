@@ -14,6 +14,23 @@ html {
     display: none;
 }
 
+.message {
+    color: rgb(43, 39, 36);
+    width: fit-content;
+    height: fit-content;
+    padding: 20px 5px;
+    margin: auto;
+    display: block;
+}
+
+.message a:visited {
+    color: rgb(43, 39, 36);
+}
+
+.message a:hover {
+    color: rgb(97, 84, 66);
+}
+
 .flex-wrapper {
     display: flex;
     min-height: 100vh;
