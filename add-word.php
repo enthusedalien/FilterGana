@@ -1,5 +1,11 @@
 <?php
 $conn = mysqli_connect("localhost", "root", "", "filtergana");
+
+if (mb_strlen($kanji) == 0 ||
+    mb_strlen($furigana) == 0) {
+    die("Error: Invalid request."); # prevent someone from submitting empty entries
+}
+
 # Doing this prevents weird html characters from being inputed into our database as gibberish
 # Gibberish is better than threatening html characters
 # More secure against XSS and HTML injections
